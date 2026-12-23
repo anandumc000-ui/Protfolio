@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anandu MC — Developer Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <canvas id="canvas" aria-hidden="true"></canvas>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <header class="header" id="header">
+    <div class="header-inner">
+      <a href="#home" class="brand" aria-label="Anandu MC, home">
+        <span class="brand-mark" aria-hidden="true">Py</span>
+        <span class="brand-text"><strong id="brandName">Anandu MC</strong><small>Developer portfolio</small></span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#background" class="nav-link">Background</a>
+        <a href="#contacts" class="nav-link">Contact</a>
+      </nav>
+      <a class="nav-contact" href="mailto:anandumc000@gmail.com">Email me <span aria-hidden="true">↗</span></a>
+      <button type="button" class="menu-toggle" id="menuOpenBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+      </button>
+    </div>
+  </header>
+  <div class="mobile-nav" id="mobileNav" aria-hidden="true" inert>
+    <button type="button" class="mobile-close" id="menuCloseBtn" aria-label="Close menu">&times;</button>
+    <a href="#about" class="mobile-nav-link">About</a>
+    <a href="#projects" class="mobile-nav-link">Projects</a>
+    <a href="#background" class="mobile-nav-link">Background</a>
+    <a href="#contacts" class="mobile-nav-link">Contact</a>
+  </div>
+  <div class="avatar-companion" id="avatarCompanion">
+    <button class="avatar-pet" id="avatarPet" type="button" aria-label="Interact with Anandu's avatar. Click to jump, double-click to sleep." title="Click to jump · Double-click to sleep">
+      <span class="avatar-bubble" id="avatarBubble" aria-hidden="true">Hello! ✦</span>
+      <span class="avatar-shadow" aria-hidden="true"></span>
+      <span class="avatar-figure" aria-hidden="true">
+        <svg viewBox="0 0 90 116" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="chSkin" cx=".34" cy=".25" r=".85">
+              <stop stop-color="#ffd4ad"/><stop offset=".5" stop-color="#d99569"/><stop offset="1" stop-color="#9e5843"/>
+            </radialGradient>
+            <radialGradient id="chBlush">
+              <stop stop-color="#e77e70" stop-opacity=".8"/><stop offset="1" stop-color="#e77e70" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="chHair" x2=".8" y2="1">
+              <stop stop-color="#554039"/><stop offset=".4" stop-color="#28232a"/><stop offset="1" stop-color="#141922"/>
+            </linearGradient>
+            <linearGradient id="chCoat" x2=".85" y2="1">
+              <stop stop-color="#535c6a"/><stop offset=".38" stop-color="#303948"/><stop offset="1" stop-color="#141c28"/>
+            </linearGradient>
+            <linearGradient id="chPants" x2=".9" y2="1">
+              <stop stop-color="#384457"/><stop offset="1" stop-color="#151c29"/>
+            </linearGradient>
+            <linearGradient id="chShoe" x2=".8" y2="1">
+              <stop stop-color="#ffe395"/><stop offset=".55" stop-color="#e8b749"/><stop offset="1" stop-color="#ab7626"/>
+            </linearGradient>
+            <radialGradient id="chEye" cx=".4" cy=".7" r=".75">
+              <stop stop-color="#805337"/><stop offset=".55" stop-color="#42302b"/><stop offset="1" stop-color="#16171e"/>
+            </radialGradient>
+            <symbol id="chHead" viewBox="0 0 70 64">
+              <g stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 35 Q3 29 5 21 Q3 12 15 9 Q22 2 35 5 Q49 1 59 11 Q67 17 64 32 L59 46 L13 46Z" fill="url(#chHair)"/>
+                <ellipse cx="9" cy="38" rx="6" ry="8" fill="url(#chSkin)" stroke="#a8654a" stroke-width="1"/>
+                <ellipse cx="61" cy="38" rx="6" ry="8" fill="url(#chSkin)" stroke="#a8654a" stroke-width="1"/>
+                <path d="M7 37 Q11 34 12 40 M59 40 Q62 34 65 37" fill="none" stroke="#b86c50" stroke-width="1.4"/>
+                <path d="M10 25 Q12 11 35 11 Q58 11 61 27 L60 40 Q58 54 44 59 Q35 63 25 59 Q11 55 9 40Z" fill="url(#chSkin)" stroke="#a46449" stroke-width="1.1"/>
+                <path d="M10 25 Q12 11 35 11 Q58 11 61 27 L60 40 Q58 54 44 59 Q35 63 25 59 Q11 55 9 40Z" fill="url(#chFaceShade)"/>
+                <ellipse cx="18" cy="45" rx="10" ry="6" fill="url(#chBlush)"/>
+                <ellipse cx="52" cy="45" rx="10" ry="6" fill="url(#chBlush)"/>
+                <path d="M10 31 Q5 25 8 16 Q8 9 18 8 Q24 2 34 5 Q44 0 52 7 Q64 8 64 19 Q68 25 60 32 L57 25 Q51 25 48 18 Q41 25 31 24 Q21 28 15 24 L13 33Z" fill="url(#chHair)" stroke="#27232a" stroke-width="1"/>
+                <g fill="none" stroke="#8b7162" stroke-width="1.3" opacity=".58">
+                  <path d="M13 19 Q18 10 28 11 M19 21 Q27 11 38 11 M31 20 Q40 12 48 11 M45 17 Q54 12 59 18"/>
+                  <path d="M11 17 Q16 9 23 9 M24 17 Q31 9 38 8 M35 16 Q42 8 50 9 M49 14 Q57 12 61 19" opacity=".55"/>
+                </g>
+                <path d="M16 29 Q22 25 28 28 M42 28 Q49 25 55 29" fill="none" stroke="#46302a" stroke-width="2.1"/>
+                <path d="M34 38 Q32 41 31 43 Q34 46 39 43" fill="url(#chSkin)" stroke="#a86149" stroke-width="1.1"/>
+                <path d="M33 42 Q35 41 37 42" fill="none" stroke="#f4b88c" stroke-width="1.1"/>
+                <path d="M29 50 Q35 55 41 50" fill="none" stroke="#884b40" stroke-width="1.7"/>
+                <path d="M32 54 Q35 55 38 53" fill="none" stroke="#f6b58e" stroke-width="1.2"/>
+                <g fill="#a85f47" opacity=".65"><circle cx="16" cy="44" r=".8"/><circle cx="20" cy="46" r=".8"/><circle cx="23" cy="43" r=".7"/><circle cx="48" cy="43" r=".7"/><circle cx="52" cy="46" r=".8"/><circle cx="55" cy="44" r=".8"/></g>
+              </g>
+            </symbol>
+            <linearGradient id="chBlackLens" x1="0" y1="0" x2=".75" y2="1">
+              <stop stop-color="#303d50"/><stop offset=".24" stop-color="#151c28"/>
+              <stop offset=".55" stop-color="#090d15"/><stop offset="1" stop-color="#151923"/>
+            </linearGradient>
+            <linearGradient id="chLensGlint" x1="0" y1="0" x2="1" y2="1">
+              <stop stop-color="#9bb6d4" stop-opacity=".48"/><stop offset="1" stop-color="#7896b9" stop-opacity="0"/>
+            </linearGradient>
+            <radialGradient id="chFaceShade" cx=".5" cy=".3" r=".74">
+              <stop offset=".55" stop-color="#824633" stop-opacity="0"/>
+              <stop offset="1" stop-color="#713c30" stop-opacity=".35"/>
+            </radialGradient>
+            <symbol id="chGlasses" viewBox="0 0 70 64">
+              <g stroke-linejoin="round" stroke-linecap="round">
+                <path d="M8 30 L13 31 M57 31 L63 29" stroke="#11141b" stroke-width="3" fill="none"/>
+                <path d="M12 29 Q19 26 30 29 Q33 30 33 34 L31 40 Q29 44 22 44 Q15 44 13 40 Q11 35 12 29Z
+                         M37 34 Q37 30 40 29 Q51 26 58 29 Q59 35 57 40 Q55 44 48 44 Q41 44 39 40Z"
+                      fill="url(#chBlackLens)" stroke="#10131b" stroke-width="2.2"/>
+                <path d="M32 32 Q35 29 38 32" stroke="#11141b" stroke-width="2.4" fill="none"/>
+                <path d="M14 30 Q21 28 29 30 L17 38Z M40 31 Q48 28 55 30 L43 38Z" fill="url(#chLensGlint)"/>
+                <path d="M15 29 Q22 27 29 29 M41 29 Q48 27 55 29" stroke="#586578" stroke-width=".9" fill="none"/>
+                <path d="M12 31 L15 31 M55 31 L58 31" stroke="#b4a789" stroke-width="1.1"/>
+              </g>
+            </symbol>
+            <symbol id="chEyes" viewBox="0 0 70 64">
+              <use href="#chGlasses" width="70" height="64"/>
+            </symbol>
+            <symbol id="chClosed" viewBox="0 0 70 64">
+              <use href="#chGlasses" width="70" height="64"/>
+            </symbol>
+          </defs>
+          <g class="avatar-back-leg" stroke="#18212d" stroke-width="1.3" stroke-linejoin="round">
+            <path d="M31 82 Q28 91 32 104 L41 107 Q46 96 46 84Z" fill="url(#chPants)"/>
+            <path d="M31 101 Q37 99 42 103 L47 108 Q49 112 43 113 L30 111 Q27 107 31 101Z" fill="url(#chShoe)"/>
+            <path d="M30 109 Q38 112 46 110" fill="none" stroke="#ffe7a4"/>
+          </g>
+          <g class="avatar-front-leg" stroke="#18212d" stroke-width="1.3" stroke-linejoin="round">
+            <path d="M43 83 Q41 94 48 106 L59 104 Q60 92 56 82Z" fill="url(#chPants)"/>
+            <path d="M49 102 Q55 100 60 104 L67 108 Q70 113 64 114 L49 112 Q46 108 49 102Z" fill="url(#chShoe)"/>
+            <path d="M49 110 Q58 113 66 111" fill="none" stroke="#ffe7a4"/>
+          </g>
+          <g class="avatar-back-arm">
+            <path d="M29 54 Q19 55 17 70 Q16 80 22 85 L30 81 L30 68Z" fill="url(#chCoat)" stroke="#202938" stroke-width="1.4"/>
+            <ellipse cx="23" cy="83" rx="6" ry="7" fill="url(#chSkin)"/>
+          </g>
+          <path d="M30 54 Q44 50 58 55 Q70 63 69 79 Q68 94 45 96 Q24 97 21 83 Q18 66 30 54Z" fill="url(#chCoat)" stroke="#202938" stroke-width="1.5"/>
+          <path d="M35 55 Q40 63 45 64 Q51 62 55 55 M45 64 L45 92 M27 81 Q34 77 40 81 M50 81 Q58 77 65 81" fill="none" stroke="#69768a" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M24 88 Q44 98 66 88" fill="none" stroke="#171e29" stroke-width="2"/>
+          <g class="avatar-front-arm">
+            <path d="M58 56 Q68 55 73 69 Q76 77 70 82 L62 79 L57 69Z" fill="url(#chCoat)" stroke="#202938" stroke-width="1.4"/>
+            <ellipse cx="68" cy="82" rx="6.5" ry="7" fill="url(#chSkin)"/>
+            <path d="M62 76 L72 75" stroke="#788496" stroke-width="2" stroke-linecap="round"/>
+          </g>
+          <g class="avatar-head">
+            <use href="#chHead" x="9" y="0" width="72" height="66"/>
+            <use href="#chEyes" x="9" y="0" width="72" height="66"/>
+          </g>
+        </svg>
+      </span>
+      <span class="avatar-pose avatar-sit-pose" aria-hidden="true">
+        <svg viewBox="0 0 94 112" xmlns="http://www.w3.org/2000/svg">
+          <g stroke-linejoin="round" stroke-linecap="round">
+            <path d="M16 77 L14 108 M48 78 L52 108" stroke="#758498" stroke-width="4" fill="none"/>
+            <path d="M12 73 Q31 70 50 76 L51 82 Q29 85 12 79Z" fill="#485768" stroke="#283344"/>
+            <path d="M26 71 Q43 68 59 77 Q65 80 63 89 L61 101 L52 101 L52 86 L27 86Z" fill="url(#chPants)"/>
+            <path d="M52 98 Q58 97 63 100 L73 105 Q77 110 69 110 L51 108Z" fill="url(#chShoe)"/>
+            <path d="M23 72 Q40 69 56 79 Q62 82 59 90 L55 104 L44 103 L46 87 L27 86Z" fill="url(#chPants)"/>
+            <path d="M44 101 Q51 99 56 102 L66 106 Q70 111 63 112 L43 109Z" fill="url(#chShoe)"/>
+            <path d="M22 43 Q35 39 49 45 Q57 56 54 72 Q51 81 34 81 Q19 80 17 70 Q15 53 22 43Z" fill="url(#chCoat)" stroke="#202938" stroke-width="1.5"/>
+            <path d="M27 44 Q34 53 40 45 M34 51 L35 77" fill="none" stroke="#69768a" stroke-width="1.5"/>
+            <path d="M21 46 Q14 51 19 65 L29 75 L37 70 L27 58Z M47 46 Q55 48 58 60 L64 71 L55 75 L46 62Z" fill="url(#chCoat)"/>
+            <ellipse cx="35" cy="74" rx="7" ry="5" fill="url(#chSkin)"/>
+            <ellipse cx="60" cy="75" rx="7" ry="5" fill="url(#chSkin)"/>
+            <use href="#chHead" x="1" y="-1" width="70" height="64"/>
+            <use href="#chEyes" x="1" y="-1" width="70" height="64"/>
+          </g>
+        </svg>
+      </span>
+      <span class="avatar-pose avatar-sleep-pose" aria-hidden="true">
+        <svg viewBox="0 0 138 65" xmlns="http://www.w3.org/2000/svg">
+          <g stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 53 Q5 43 17 45 L42 45 Q51 48 48 57 Q30 63 5 59Z" fill="#789ab5" stroke="#4c6a83" stroke-width="1.5"/>
+            <path d="M7 55 Q23 59 43 55" fill="none" stroke="#bdd7e8" stroke-width="1.5"/>
+            <path d="M74 36 Q87 33 99 39 L112 46 L126 45 L128 53 L108 56 L86 48 L74 50Z" fill="url(#chPants)"/>
+            <path d="M122 44 Q128 42 135 48 Q140 54 134 56 L121 54Z" fill="url(#chShoe)"/>
+            <path d="M74 41 Q87 37 100 44 L111 50 L124 51 L124 59 L107 60 L91 53 L75 54Z" fill="url(#chPants)"/>
+            <path d="M121 50 Q128 48 136 55 Q140 60 134 62 L121 60Z" fill="url(#chShoe)"/>
+            <path d="M36 31 Q49 24 65 29 Q81 31 85 43 Q87 54 74 57 Q55 59 38 50Z" fill="url(#chCoat)" stroke="#202938" stroke-width="1.5"/>
+            <path d="M47 33 Q54 39 62 31 M55 38 L78 45" fill="none" stroke="#687487" stroke-width="1.5"/>
+            <path d="M47 35 Q54 32 60 40 L66 47 L76 48 L75 55 L60 55 L47 47Z" fill="url(#chCoat)"/>
+            <ellipse cx="77" cy="52" rx="7" ry="5" fill="url(#chSkin)"/>
+            <g transform="translate(1 7) rotate(-62 28 28) scale(.88)">
+              <use href="#chHead" width="70" height="64"/>
+              <use href="#chClosed" width="70" height="64"/>
+            </g>
+          </g>
+        </svg>
+      </span>
+    </button>
+    <button class="avatar-pause" id="avatarPause" type="button" aria-label="Pause avatar walking" title="Pause avatar walking">Ⅱ</button>
+  </div>
+  <span class="sr-only" id="avatarStatus" role="status" aria-live="polite"></span>
+  <button class="scrub-toggle" id="scrubToggle" type="button" aria-pressed="true">Pause scroll animation</button>
+  <main class="page">
+    <section class="section hero" id="home">
+      <div class="hero-stage" id="heroStage">
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <p class="hero-kicker"><span class="status-dot"></span> Python · Web development</p>
+          <h1 class="hero-title">
+            <span class="hero-line">Python</span>
+            <span class="hero-line hero-accent">Full-stack</span>
+            <span class="hero-line">Developer<span class="title-dot">.</span></span>
+          </h1>
+          <p class="hero-description">I’m Anandu MC. I build web applications with Python, Django and React.</p>
+          <div class="hero-buttons">
+            <a class="primary-link" href="#projects">Explore projects <span aria-hidden="true">↗</span></a>
+            <a class="secondary-link" href="#contacts">Get in touch</a>
+
+          </div>
+        </div>
+        <div class="terminal" aria-label="Python code illustration">
+          <div class="terminal-bar" aria-hidden="true"><span class="terminal-dots"><i></i><i></i><i></i></span><span>portfolio.py</span><span class="terminal-lang">Python</span></div>
+          <pre aria-hidden="true"><code><span class="code-line"><b>class</b> Developer:</span>
+<span class="code-line">    name = <em>"Anandu MC"</em></span>
+<span class="code-line">    stack = [</span>
+<span class="code-line">        <em>"Python"</em>, <em>"Django"</em>,</span>
+<span class="code-line">        <em>"React"</em></span>
+<span class="code-line">    ]</span>
+<span class="code-line">    focus = <em>"Web apps"</em><i class="code-cursor"></i></span></code></pre>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#about"><span aria-hidden="true">↓</span> <span class="cue-text">Scroll to animate</span><span class="scrub-track" aria-hidden="true"><i id="scrubFill"></i></span><span class="scrub-percent" id="scrubPercent" aria-hidden="true">0%</span></a>
+      </div>
+    </section>
+    <section class="section" id="about">
+      <span class="section-number" aria-hidden="true">01</span>
+      <div class="container">
+        <div class="about-top reveal">
+          <div class="about-heading">
+            <p class="eyebrow">Profile</p>
+            <h2>About me<span class="title-dot">.</span></h2>
+            <p class="about-caption">Python · Full-stack · Web development</p>
+          </div>
+          <div class="about-lead" id="aboutLead">
+            <p>I'm Anandu MC, a <em>Python full-stack and web developer</em> with a Bachelor of Computer Applications. I build responsive web applications using Python, Django, Django REST Framework, and React, with experience working with PostgreSQL and MySQL.</p>
+            <p>My projects include a deployed Task Manager and a local e-commerce and delivery platform, where I contributed to backend development. I'm currently pursuing Python Full Stack Development training at Zoople and seeking an entry-level role where I can contribute to practical projects and continue developing my skills.</p>
+          </div>
+        </div>
+        <div class="skills-panel reveal">
+          <h2 class="subheading">Technical skills</h2>
+          <div class="skills-grid">
+            <div><h3>Languages &amp; web</h3><p>Python, JavaScript, HTML, CSS</p></div>
+            <div><h3>Frameworks</h3><p>Django, Django REST Framework, React, Next.js</p></div>
+            <div><h3>Databases</h3><p>PostgreSQL, MySQL, SQLite</p></div>
+            <div><h3>Tools</h3><p>Git, GitHub, VS Code, Postman, Android Studio</p></div>
+            <div><h3>Additional experience</h3><p>Flutter, Dart, basic academic exposure to Java and C</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="projects">
+      <span class="section-number" aria-hidden="true">02</span>
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div><p class="eyebrow">... /Projects ...</p><h2 class="section-heading">Projects</h2></div>
+          <p class="eyebrow">2 projects</p>
+        </div>
+        <div class="projects-grid reveal">
+          <article class="project-card">
+            <div>
+              <div class="project-top"><span class="project-cat">Deployed project</span></div>
+              <h3 class="project-title">Task Manager</h3>
+              <p class="project-desc">A daily task management application with a React frontend and Django REST Framework API. Users can create, view, update, and delete tasks. PostgreSQL stores the application data.</p>
+              <p class="project-stack">React · Django REST Framework · PostgreSQL</p>
+            </div>
+            <div class="project-actions" id="projectActions">
+              <span class="eyebrow" id="demoNote">Demo link not added yet.</span>
+            </div>
+          </article>
+          <article class="project-card">
+            <div>
+              <div class="project-top"><span class="project-cat">Team project</span></div>
+              <h3 class="project-title">Nearby</h3>
+              <p class="project-desc">A local e-commerce and delivery platform connecting customers with nearby shops and delivery agents. I contributed to the Python and Django backend and explored customer features including browsing, price comparison, and ordering.</p>
+              <p class="project-stack">Flutter · Dart · Python · Django · MySQL</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="background">
+      <span class="section-number" aria-hidden="true">03</span>
+      <div class="container">
+        <div class="section-header-row reveal"><div><p class="eyebrow">... /Background ...</p><h2 class="section-heading">Education &amp; training</h2></div></div>
+        <div class="skills-grid reveal">
+          <article class="project-card"><div><p class="eyebrow">2026</p><h3 class="project-title">Bachelor of Computer Applications</h3><p class="project-desc">MES Arts and Science College, Chathamangalam · University of Calicut</p><p class="project-stack">CGPA: 6.3</p></div></article>
+          <article class="project-card"><div><p class="eyebrow">Currently pursuing</p><h3 class="project-title">Python Full Stack Development</h3><p class="project-desc">Zoople</p><p class="project-stack">Practical web development exercises using HTML</p></div></article>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="contacts">
+      <span class="section-number" aria-hidden="true">04</span>
+      <div class="container">
+        <div class="contact-panel reveal">
+          <div>
+            <p class="eyebrow accent-text">... /Contact ...</p>
+            <h2 class="contact-title">Let’s build<br />something<span class="title-dot">.</span></h2>
+            <p class="contacts-lead" id="contactLead">I’m seeking entry-level opportunities in Python, Django, React, and full-stack development. Get in touch to discuss a role or project.</p>
+          </div>
+          <div class="contact-details">
+            <div class="contact-item">
+              <span class="contact-icon" aria-hidden="true">@</span>
+              <div><span class="contact-label">Email</span><a class="email-link" href="mailto:anandumc000@gmail.com">anandumc000@gmail.com</a></div>
+            </div>
+            <button type="button" class="copy-link" id="copyEmailBtn">Copy email</button>
+            <span class="copy-status" id="copyStatus" role="status" aria-live="polite"></span>
+            <div class="contact-item">
+              <span class="contact-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20.5 11.5a8.5 8.5 0 0 1-12.7 7.4L3 20.5l1.5-4.6a8.5 8.5 0 1 1 16-4.4Z"/>
+                  <path d="M9 7.7 7.8 9c.6 3.4 3.1 5.9 6.5 6.6l1.5-1.3-2.2-1.4-1 .9a7.6 7.6 0 0 1-2.8-2.8l.8-1Z"/>
+                </svg>
+              </span>
+              <div><span class="contact-label">WhatsApp</span><a class="email-link" id="whatsappLink" href="https://wa.me/918714029948" target="_blank" rel="noopener noreferrer">Chat on WhatsApp ↗</a></div>
+            </div>
+            <div class="contact-item"><span class="contact-icon" aria-hidden="true">⌖</span><div><span class="contact-label">Location</span><span>Kunnamangalam, Kozhikode, Kerala</span></div></div>
+            <div class="contact-item"><span class="contact-icon" aria-hidden="true">↗</span><div><span class="contact-label">Code</span><a class="email-link" href="https://github.com/anandumc000-ui" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a></div></div>
+            <div class="contact-item"><span class="contact-icon" aria-hidden="true">in</span><div><span class="contact-label">LinkedIn</span><a class="email-link" href="https://www.linkedin.com/in/anandu-mc-48b5a8351" target="_blank" rel="noopener noreferrer">LinkedIn profile ↗</a></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-main">
+          <a href="#home" class="footer-brand"><span class="brand-mark" aria-hidden="true">Py</span><span>Anandu MC<small>Python &amp; web developer</small></span></a>
+          <div class="footer-links"><a href="#about">About</a><a href="#projects">Projects</a><a href="#background">Background</a><a href="#contacts">Contact</a></div>
+          <button type="button" class="top-btn" id="backToTopBtn">Back to top ↑</button>
+        </div>
+        <div class="footer-bottom"><span id="copyright">&copy; 2026 Anandu MC</span><span>Built with HTML, CSS &amp; JavaScript</span></div>
+      </div>
+    </footer>
+  </main>
+  <script src="/profile.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

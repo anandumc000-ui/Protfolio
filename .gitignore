@@ -1,0 +1,8 @@
+
+portfolio-cloudflare.zip
+/frames/
+/.vscode/
+node_modules/
+.env
+.env.*
+!.env.example
