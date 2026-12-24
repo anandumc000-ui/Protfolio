@@ -564,22 +564,6 @@
     window.setTimeout(() => { status.textContent = ''; }, 3000);
   });
 
-  const mobileNav = document.getElementById('mobileNav');
-  const closeMenu = () => {
-    mobileNav.classList.remove('open');
-    mobileNav.inert = true;
-    mobileNav.setAttribute('aria-hidden', 'true');
-    document.getElementById('menuOpenBtn').setAttribute('aria-expanded', 'false');
-  };
-  document.getElementById('menuOpenBtn').addEventListener('click', () => {
-    mobileNav.classList.add('open');
-    mobileNav.inert = false;
-    mobileNav.setAttribute('aria-hidden', 'false');
-    document.getElementById('menuOpenBtn').setAttribute('aria-expanded', 'true');
-  });
-  document.getElementById('menuCloseBtn').addEventListener('click', closeMenu);
-  mobileNav.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeMenu));
-  window.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeMenu(); });
   document.getElementById('backToTopBtn').addEventListener('click', () => window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' }));
   scrubToggle.addEventListener('click', () => {
     if (scrubEnabled) heldScrub = target / (FRAME_COUNT - 1);
